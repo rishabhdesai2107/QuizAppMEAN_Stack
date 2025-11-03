@@ -1,0 +1,26 @@
+<mat-card style="max-width: 600px; margin: 2rem auto;">
+  <h2>{{ id ? 'Edit' : 'Add' }} Product</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Price</mat-label>
+      <input matInput type="number" formControlName="price" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Image URL</mat-label>
+      <input matInput formControlName="image" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">{{ id ? 'Update' : 'Create' }}</button>
+  </form>
+</mat-card>

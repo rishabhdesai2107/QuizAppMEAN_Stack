@@ -1,0 +1,98 @@
+<div class="products-page">
+  <!-- Header with Cart Badge -->
+  <div class="page-header">
+    <h1 class="mat-headline-4">Products</h1>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" routerLink="/products/new" class="add-btn">
+        <mat-icon>add</mat-icon> Add Product
+      </button>
+
+      <!-- Cart Button with Badge -->
+      <button mat-icon-button color="accent" routerLink="/cart" matTooltip="View Cart">
+        <mat-icon>shopping_cart</mat-icon>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+
+  <!-- Product Grid -->
+  <div class="products-grid" *ngIf="!isEmpty && !isLoading">
+    <mat-card
+      class="product-card"
+      *ngFor="let product of products"
+      (click)="toggleDetails(product._id)"
+      [class.expanded]="expandedId === product._id"
+    >
+      <!-- Image -->
+      <img
+        [src]="product.image || 'https://via.placeholder.com/300x200?text=No+Image'"
+        [alt]="product.name"
+        class="product-image"
+      />
+
+      <!-- Card Content -->
+      <mat-card-content class="card-content">
+        <div class="product-info">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-price">₹{{ product.price }}</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="card-actions">
+          <button
+            mat-stroked-button
+            color="primary"
+            class="add-to-cart-btn"
+            (click)="addToCart(product); $event.stopPropagation()"
+          >
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add
+          </button>
+
+          <button
+            mat-icon-button
+            color="primary"
+            [routerLink]="['/products/edit', product._id]"
+            (click)="$event.stopPropagation()"
+            matTooltip="Edit"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button
+            mat-icon-button
+            color="warn"
+            (click)="delete(product._id); $event.stopPropagation()"
+            matTooltip="Delete"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+
+      <!-- Expandable Details -->
+      <div class="details-panel" *ngIf="expandedId === product._id">
+        <mat-divider></mat-divider>
+        <div class="details-content">
+          <p><strong>Description:</strong> {{ product.description || '—' }}</p>
+          <p><strong>Category:</strong> {{ product.category || '—' }}</p>
+          <p><strong>Stock:</strong> {{ product.stock ?? '—' }}</p>
+          <p><strong>Added:</strong> {{ product.createdAt | date:'short' }}</p>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="isEmpty && !isLoading">
+    <mat-icon class="empty-icon">inventory_2</mat-icon>
+    <h2>No products yet</h2>
+    <p>Start by adding your first product.</p>
+    <button mat-raised-button color="primary" routerLink="/products/new">
+      Add Product
+    </button>
+  </div>
+</div>
